@@ -1,0 +1,37 @@
+---
+/** Pagina di una novità della Home. */
+import Base from '../layouts/Base.astro';
+import { NOVITA } from '../lib/novita';
+import { testo, anteprima } from '../lib/testi';
+import { LOCALE, linguaDa, localizza, t } from '../lib/i18n';
+
+interface Props {
+  indirizzo: string;
+}
+const lingua = linguaDa(Astro.url.pathname);
+const T = t(lingua);
+const n = NOVITA.find((x) => x.indirizzo === Astro.props.indirizzo)!;
+const html = testo(`novita/${n.indirizzo}`, lingua);
+const data = new Date(n.data).toLocaleDateString(LOCALE[lingua], { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base titolo={n.titolo[lingua]} descrizione={anteprima(html, 155)}>
+  <section class="sezione apertura apertura--senza-foto sezione--pietra">
+    <div class="contenitore">
+      <nav class="briciole" aria-label={T.seiQui}>
+        <a href={localizza('/', lingua) + '#novita'}>{T.novita}</a>
+      </nav>
+      <p class="novita-data"><time datetime={n.data}>{data}</time></p>
+      <h1 class="apertura__titolo">{n.titolo[lingua]}</h1>
+    </div>
+  </section>
+  <div class="contenitore sezione">
+    <div class="prosa testo-sito novita-testo">
+      <Fragment set:html={html} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .novita-testo { max-width: 46rem; }
+</style>

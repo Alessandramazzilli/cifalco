@@ -1,0 +1,8 @@
+---
+import PaginaNovita from '../../viste/PaginaNovita.astro';
+import { NOVITA } from '../../lib/novita';
+
+export const getStaticPaths = () => NOVITA.map((n) => ({ params: { indirizzo: n.indirizzo } }));
+---
+
+<PaginaNovita indirizzo={Astro.params.indirizzo} />
