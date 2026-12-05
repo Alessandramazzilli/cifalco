@@ -733,6 +733,16 @@ mark.segnaposto {
 .home__elenco ul { padding-left: 1.2rem; }
 .home__elenco li { margin-bottom: 0.7rem; }
 .indice-sezione__apri > summary { display: none; }
+.indice-pagina { margin-bottom: 1.4rem; }
+.indice-pagina > summary { list-style: none; cursor: default; }
+.indice-pagina > summary::-webkit-details-marker { display: none; }
+.indice-pagina__l2 a { padding-left: 1.4rem; font-size: 0.88rem; }
+.indice-pagina__l1 + .indice-pagina__l1 { margin-top: 0.15rem; }
+.indice-pagina + .indice-sezione__apri .indice-sezione__titolo { font-size: 0.93rem; }
+@media (max-width: 62rem) {
+  .indice-pagina > summary { list-style: revert; cursor: pointer; }
+  .indice-pagina ol { max-height: 22rem; overflow-y: auto; }
+}
 @media (max-width: 62rem) {
   .indice-sezione__apri > summary {
     display: list-item;

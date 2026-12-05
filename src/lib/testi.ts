@@ -31,11 +31,26 @@ export function dividi(h: string, segnaposto: string): [string, string] {
 }
 
 /** I titoli <h2 id="…"> di un testo, per l'indice laterale. */
-export function titoli(h: string): { id: string; titolo: string }[] {
-  return [...h.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
-    id: m[1],
-    titolo: m[2].replace(/<[^>]+>/g, '').trim(),
+export function titoli(h: string): { id: string; titolo: string; livello: number }[] {
+  const re = /<(h2|h3)\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/\1>|<strong id="([^"]+)">([\s\S]*?)<\/strong>/g;
+  const trovati = [...h.matchAll(re)].map((m) => ({
+    id: m[2] ?? m[4],
+    titolo: (m[3] ?? m[5]).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
+    livello: m[1] === 'h2' ? 1 : 2,
   }));
+  // Senza <h2> nel testo, tutti i titoli stanno al primo livello.
+  return trovati.some((t) => t.livello === 1) ? trovati : trovati.map((t) => ({ ...t, livello: 1 }));
+}
+
+/** Dà un'ancora a ogni località in grassetto (la prima volta che compare), per l'indice. */
+export function ancoreGrassetti(h: string): string {
+  const visti = new Set<string>();
+  return h.replace(/<strong>([^<]+)<\/strong>/g, (tutto, nome: string) => {
+    const id = 'luogo-' + nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (visti.has(id)) return tutto;
+    visti.add(id);
+    return `<strong id="${id}">${nome}</strong>`;
+  });
 }
 
 /** Le prime righe di un testo (testo semplice), per le anteprime. */

@@ -1,0 +1,19 @@
+---
+/** «Mappa e traccia GPX»: il testo, con la mappa GPX dove il testo la prevede. */
+import PaginaSezione from '../layouts/PaginaSezione.astro';
+import MappaGpx from '../components/MappaGpx.astro';
+import { testo, dividi, anteprima } from '../lib/testi';
+import { linguaDa } from '../lib/i18n';
+
+const lingua = linguaDa(Astro.url.pathname);
+const html = testo('fare-il-cammino/mappa-gpx', lingua);
+const [primaDellaMappa, dopoLaMappa] = dividi(html, 'MAPPA-GPX');
+---
+
+<PaginaSezione descrizione={anteprima(html, 155)} testo={html}>
+  <Fragment set:html={primaDellaMappa} />
+  <div id="mappa">
+    <MappaGpx />
+  </div>
+  <Fragment set:html={dopoLaMappa} />
+</PaginaSezione>

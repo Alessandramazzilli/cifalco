@@ -1,4 +1,4 @@
-// Verifica della pagina «Organizzare il viaggio» costruita (dopo `npm run build`):
+// Verifica della pagina «Mappa e traccia GPX» costruita (dopo `npm run build`):
 // la mappa GPX c'è, i file da scaricare esistono e contengono le tracce attese.
 // Uso: node scripts/test-isole.mjs
 import { readFile, stat } from 'node:fs/promises';
@@ -12,7 +12,7 @@ const verifica = (nome, condizione) => {
 };
 
 for (const lingua of ['', 'en/', 'fr/']) {
-  const html = await readFile(path.join(dist, lingua, 'fare-il-cammino/organizzare-il-viaggio/index.html'), 'utf8');
+  const html = await readFile(path.join(dist, lingua, 'fare-il-cammino/mappa-gpx/index.html'), 'utf8');
   const l = lingua || 'it/';
   verifica(`${l} mappa presente`, html.includes('class="mappa-gpx"') && html.includes('data-profilo'));
   verifica(`${l} nessun walking tracker`, !html.includes('planner') && !/walking tracker/i.test(html));

@@ -1,7 +1,7 @@
 ---
 /** Pagina di una voce di sezione: il suo testo da src/testi/ (o en/, fr/). */
 import PaginaSezione from '../layouts/PaginaSezione.astro';
-import { testo, anteprima } from '../lib/testi';
+import { testo, anteprima, ancoreGrassetti } from '../lib/testi';
 import { testoConFoto } from '../lib/foto';
 import { linguaDa } from '../lib/i18n';
 import { trovaLocalizzato } from '../lib/menu';
@@ -11,7 +11,9 @@ interface Props {
 }
 const lingua = linguaDa(Astro.url.pathname);
 
-const html = testoConFoto(Astro.props.nome, lingua);
+const conFoto = testoConFoto(Astro.props.nome, lingua);
+// Nelle «Tappe» l'indice elenca anche ogni località in grassetto.
+const html = Astro.props.nome === 'approfondimenti/tappe' ? ancoreGrassetti(conFoto) : conFoto;
 
 // Voci con contributi a sé (es. «Scritti d'autore»): una scheda per ciascuno.
 const { voce } = trovaLocalizzato(Astro.url.pathname, lingua);

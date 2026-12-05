@@ -4,9 +4,8 @@ import { LINGUE, NOMI_LINGUA, linguaDa, localizza, senzaLingua, t } from '../lib
 import Bandiera from './Bandiera.astro';
 
 // Il menu segue lo schema del sito: le sezioni nella barra, le loro voci
-// nella tendina, i paragrafi in una seconda tendina che si apre passando
-// sulla voce. Su mobile tutto diventa un
-// elenco rientrato.
+// nella tendina (un solo livello: i paragrafi sono nell'indice di ogni
+// pagina). Su mobile tutto diventa un elenco rientrato.
 const percorsoAttuale = Astro.url.pathname.replace(/\/$/, '') || '/';
 const lingua = linguaDa(percorsoAttuale);
 const T = t(lingua);
@@ -60,25 +59,10 @@ const inSezione = (href: string) =>
               {sezione.voci.length > 0 && (
                 <ul class="sottomenu">
                   {sezione.voci.map((voce) => (
-                    <li class:list={[voce.paragrafi && 'has-sub2']}>
+                    <li>
                       <a href={voce.href} aria-current={percorsoAttuale === voce.href ? 'page' : undefined}>
                         <span>{voce.titolo}</span>
-                        {voce.paragrafi && <span class="sottomenu__freccia" aria-hidden="true">‹</span>}
                       </a>
-                      {voce.paragrafi && (
-                        <ul class="sottomenu sottomenu--paragrafi">
-                          {voce.paragrafi.map((par) => (
-                            <li>
-                              <a href={par.href}>
-                                <span>
-                                  {par.autore && <span class="sottomenu__autore">{par.autore}</span>}
-                                  {par.titolo}
-                                </span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </li>
                   ))}
                 </ul>
