@@ -1,0 +1,152 @@
+---
+/**
+ * Home: due mappe affiancate. A sinistra l'inquadramento generale (dove
+ * si trova la Via, tra Piacenza e Genova); a destra la stessa mappa della
+ * pagina «Mappa e traccia GPX» (percorso principale, deviazioni e luoghi).
+ * Leaflet e la traccia si caricano solo quando le mappe entrano in vista.
+ */
+import { caricaPunti } from '../lib/percorso';
+import { linguaDa, localizza, t } from '../lib/i18n';
+
+const lingua = linguaDa(Astro.url.pathname);
+const T = t(lingua);
+const M = T.mappa;
+const punti = (await caricaPunti())
+  .filter((p) => p.lat != null && p.lon != null)
+  .map((p) => ({ nome: p.nome, lat: p.lat, lon: p.lon }));
+---
+
+<div class="mappe-home" data-gpx="/gpx/antica-via-del-cifalco.gpx">
+  <figure class="mappe-home__mappa">
+    <div class="mappe-home__area" data-mappa="macro" role="img" aria-label={T.mappeHome.macro}></div>
+    <figcaption>{T.mappeHome.macro}</figcaption>
+  </figure>
+  <figure class="mappe-home__mappa">
+    <div class="mappe-home__area" data-mappa="dettaglio" role="img" aria-label={T.mappeHome.dettaglio}></div>
+    <figcaption>
+      <span class="mappa-gpx__segno mappa-gpx__segno--principale"></span>{M.principale}
+      <span class="mappa-gpx__segno mappa-gpx__segno--deviazione"></span>{M.deviazioni}
+    </figcaption>
+  </figure>
+  <script type="application/json" data-punti set:html={JSON.stringify(punti)} />
+  <script type="application/json" data-testi set:html={JSON.stringify({ topografica: M.topografica, stradale: M.stradale, partenza: T.mappeHome.partenza, arrivo: T.mappeHome.arrivo })} />
+</div>
+<p class="mappe-home__link">
+  <a class="bottone" href={localizza('/fare-il-cammino/mappa-gpx', lingua)}>{T.mappeHome.vai}</a>
+</p>
+
+<style>
+  .mappe-home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+  }
+  @media (max-width: 48rem) {
+    .mappe-home { grid-template-columns: 1fr; }
+  }
+  .mappe-home__mappa { margin: 0; }
+  .mappe-home__area {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--raggio);
+    background: var(--fondo-scuro);
+    overflow: hidden;
+  }
+  .mappe-home figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--inchiostro-tenue);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .mappe-home figcaption .mappa-gpx__segno + * { margin-right: 0.8rem; }
+  .mappa-gpx__segno {
+    display: inline-block;
+    width: 1.6rem;
+    height: 0;
+    border-top: 4px solid #5c4a3a;
+    vertical-align: middle;
+  }
+  .mappa-gpx__segno--deviazione {
+    border-top: 3px dashed #455f60;
+    margin-left: 0.8rem;
+  }
+  .mappe-home__link { margin-top: 1.4rem; text-align: center; }
+</style>
+
+<script>
+  import { leggiGpx } from '../lib/gpx';
+
+  const radice = document.querySelector<HTMLElement>('.mappe-home');
+
+  async function avvia() {
+    if (!radice || !('fetch' in window)) return;
+    const [{ default: L }, testoGpx] = await Promise.all([
+      import('leaflet'),
+      fetch(radice.dataset.gpx!).then((r) => r.text()),
+      import('leaflet/dist/leaflet.css'),
+    ]);
+    const punti = JSON.parse(radice.querySelector('[data-punti]')!.textContent!) as { nome: string; lat: number; lon: number }[];
+    const M = JSON.parse(radice.querySelector('[data-testi]')!.textContent!) as Record<string, string>;
+    const { tracce } = leggiGpx(testoGpx);
+    const principale = tracce.find((t) => t.tipo === 'principale') ?? tracce[0];
+    const deviazioni = tracce.filter((t) => t !== principale);
+    const coord = (pp: { lat: number; lon: number }[]) => pp.map((p) => [p.lat, p.lon] as [number, number]);
+    const OSM = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+    const ATTR_OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+
+    // Inquadramento generale.
+    const macro = L.map(radice.querySelector<HTMLElement>('[data-mappa="macro"]')!, { scrollWheelZoom: false });
+    L.tileLayer(OSM, { maxZoom: 19, attribution: ATTR_OSM }).addTo(macro);
+    const lineaMacro = L.polyline(coord(principale.punti), { color: '#C8102E', weight: 4 }).addTo(macro);
+    macro.setView(lineaMacro.getBounds().getCenter(), 8);
+    const inizio = principale.punti[0];
+    const fine = principale.punti[principale.punti.length - 1];
+    for (const [p, nome] of [[inizio, M.partenza], [fine, M.arrivo]] as const) {
+      L.circleMarker([p.lat, p.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#C8102E', fillOpacity: 1 })
+        .bindTooltip(nome, { permanent: true, direction: 'right' })
+        .addTo(macro);
+    }
+
+    // La stessa mappa della pagina «Mappa e traccia GPX».
+    const dettaglio = L.map(radice.querySelector<HTMLElement>('[data-mappa="dettaglio"]')!, { scrollWheelZoom: false });
+    const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution:
+        'Mappa: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA), dati © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    });
+    const osm = L.tileLayer(OSM, { maxZoom: 19, attribution: ATTR_OSM });
+    topo.addTo(dettaglio);
+    L.control.layers({ [M.topografica]: topo, [M.stradale]: osm }).addTo(dettaglio);
+    for (const dev of deviazioni) {
+      L.polyline(coord(dev.punti), { color: '#455F60', weight: 3, opacity: 0.9, dashArray: '6 6' })
+        .bindTooltip(dev.nome, { sticky: true })
+        .addTo(dettaglio);
+    }
+    const linea = L.polyline(coord(principale.punti), { color: '#5C4A3A', weight: 5, opacity: 0.9 }).addTo(dettaglio);
+    dettaglio.fitBounds(linea.getBounds(), { padding: [20, 20] });
+    for (const p of punti) {
+      L.circleMarker([p.lat, p.lon], { radius: 4, color: '#39482F', weight: 2, fillColor: '#F1F3EE', fillOpacity: 1 })
+        .bindTooltip(p.nome)
+        .addTo(dettaglio);
+    }
+  }
+
+  if (radice) {
+    if ('IntersectionObserver' in window) {
+      const oss = new IntersectionObserver((voci) => {
+        if (voci.some((v) => v.isIntersecting)) {
+          oss.disconnect();
+          avvia();
+        }
+      }, { rootMargin: '300px' });
+      oss.observe(radice);
+    } else {
+      avvia();
+    }
+  }
+</script>

@@ -33,10 +33,8 @@ const indice = sezione.voci.findIndex((v) => v === voce);
 const precedente = sezione.voci[indice - 1];
 const successiva = sezione.voci[indice + 1];
 
-// Titoli interni: i paragrafi definiti nello schema, altrimenti i <h2> del testo.
-const interni = voce.paragrafi
-  ? voce.paragrafi.map((p) => ({ titolo: p.titolo, href: p.href }))
-  : titoli(testo).map((t) => ({ titolo: t.titolo, href: `#${t.id}` }));
+// Titoli interni: i titoli dei paragrafi del testo (e, nelle «Tappe», le località).
+const interni = paragrafo ? [] : titoli(testo).map((t) => ({ titolo: t.titolo, href: `#${t.id}`, livello: t.livello }));
 ---
 
 <Base titolo={titolo} descrizione={descrizione}>
@@ -54,6 +52,13 @@ const interni = voce.paragrafi
         </nav>
         {paragrafo?.autore && <p class="apertura__autore">{paragrafo.autore}</p>}
         <h1 class="apertura__titolo">{titolo}</h1>
+        {voce.href.endsWith('/descrizione-dettagliata') && !paragrafo && (
+          <p class="apertura__pdf">
+            <a class="bottone bottone--contorno bottone-pdf" href={localizza('/stampa/descrizione-dettagliata', lingua)} target="_blank" rel="noopener">
+              {T.pdf.descrizione}
+            </a>
+          </p>
+        )}
         {sezione.href.endsWith('/approfondimenti') && (
           <p class="apertura__pdf">
             <a class="bottone bottone--contorno bottone-pdf" href={localizza('/stampa/approfondimenti', lingua)} target="_blank" rel="noopener">
@@ -69,36 +74,34 @@ const interni = voce.paragrafi
   <div class="contenitore sezione pagina-voce">
     <div class="pagina-voce__griglia">
       <aside class="indice-sezione" aria-label={`${T.indice}: ${sezione.titolo}`}>
+        {interni.length > 0 && (
+          <details class="indice-pagina" open>
+            <summary class="indice-sezione__titolo">{T.inQuestaPagina}</summary>
+            <ol>
+              {interni.map((i) => (
+                <li class={`indice-pagina__l${i.livello}`}>
+                  <a href={i.href}><span>{i.titolo}</span></a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         <details class="indice-sezione__apri" open>
-        <summary>{T.indiceSezione}</summary>
-        <p class="indice-sezione__titolo">
-          <a href={sezione.href}>{sezione.titolo}</a>
-        </p>
-        <ol>
-          {
-            sezione.voci.map((v) => (
-              <li class:list={[v === voce && 'corrente']}>
-                <a href={v.href} aria-current={v === voce ? 'page' : undefined}>
-                  <span>{v.titolo}</span>
-                </a>
-                {v === voce && interni.length > 0 && (
-                  <ol class="indice-sezione__interni">
-                    {interni.map((i) => (
-                      <li class:list={[paragrafo?.href === i.href && 'corrente']}>
-                        <a
-                          href={i.href.includes('#') ? i.href.replace(/^[^#]*/, '') : i.href}
-                          aria-current={paragrafo?.href === i.href ? 'page' : undefined}
-                        >
-                          <span>{i.titolo}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </li>
-            ))
-          }
-        </ol>
+          <summary>{T.indiceSezione}</summary>
+          <p class="indice-sezione__titolo">
+            <a href={sezione.href}>{sezione.titolo}</a>
+          </p>
+          <ol>
+            {
+              sezione.voci.map((v) => (
+                <li class:list={[v === voce && 'corrente']}>
+                  <a href={v.href} aria-current={v === voce && !paragrafo ? 'page' : undefined}>
+                    <span>{v.titolo}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
         </details>
       </aside>
 
@@ -134,7 +137,8 @@ const interni = voce.paragrafi
 </Base>
 
 <script>
-  // Su schermi stretti l'indice parte chiuso, per arrivare subito al testo.
+  // Su schermi stretti l'indice della sezione parte chiuso (resta aperto
+  // quello dei paragrafi della pagina, in alto).
   if (window.matchMedia?.('(max-width: 62rem)').matches) {
     document.querySelector('.indice-sezione__apri')?.removeAttribute('open');
   }

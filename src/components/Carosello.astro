@@ -1,0 +1,128 @@
+---
+/**
+ * Home: le foto emblematiche della Via, dai monti al mare, da scorrere.
+ * Per cambiare le foto basta modificare l'elenco qui sotto (in ordine,
+ * dalla partenza all'arrivo); le didascalie sono in src/lib/i18n.ts (altFoto).
+ */
+import { linguaDa, t } from '../lib/i18n';
+
+const FOTO = [
+  'vetta-rocca-bruna.jpg',
+  'croce-vetta-nuvole.jpg',
+  'sentiero-faggeta.jpg',
+  'monte-gifarco.jpg',
+  'ginestre-monte-caucaso.jpg',
+  'vista-tigullio-crinale.jpg',
+  'golfo-tigullio-dai-monti.jpg',
+  'rifugio-terrazza-mare.jpg',
+  'castello-paraggi.jpg',
+  'portofino-baia.jpg',
+];
+
+const lingua = linguaDa(Astro.url.pathname);
+const T = t(lingua);
+---
+
+<div class="carosello" aria-roledescription="carousel" aria-label={T.carosello.etichetta}>
+  <ul class="carosello__binario" tabindex="0">
+    {
+      FOTO.map((f, i) => (
+        <li class="carosello__foto" aria-label={`${i + 1} / ${FOTO.length}`}>
+          <img src={`/immagini/${f}`} alt={T.altFoto[f] ?? ''} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+          <span class="carosello__didascalia">{T.altFoto[f] ?? ''}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <button class="carosello__freccia carosello__freccia--prima" type="button" aria-label={T.carosello.precedente}>‹</button>
+  <button class="carosello__freccia carosello__freccia--dopo" type="button" aria-label={T.carosello.successiva}>›</button>
+</div>
+
+<style>
+  .carosello { position: relative; }
+  .carosello__binario {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .carosello__binario::-webkit-scrollbar { display: none; }
+  .carosello__foto {
+    flex: 0 0 min(78%, 46rem);
+    scroll-snap-align: center;
+    position: relative;
+    margin: 0;
+    border-radius: var(--raggio);
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    background: var(--fondo-scuro);
+  }
+  .carosello__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .carosello__didascalia {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2rem 1rem 0.7rem;
+    color: #fff;
+    font-size: 0.92rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  }
+  .carosello__freccia {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--bosco-scuro);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  .carosello__freccia--prima { left: 0.6rem; }
+  .carosello__freccia--dopo { right: 0.6rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .carosello__binario { scroll-behavior: auto; }
+  }
+</style>
+
+<script>
+  for (const c of document.querySelectorAll<HTMLElement>('.carosello')) {
+    const binario = c.querySelector<HTMLElement>('.carosello__binario')!;
+    const foto = [...binario.children] as HTMLElement[];
+    const corrente = () => {
+      const centro = binario.scrollLeft + binario.clientWidth / 2;
+      let migliore = 0;
+      foto.forEach((f, i) => {
+        if (Math.abs(f.offsetLeft + f.offsetWidth / 2 - centro) < Math.abs(foto[migliore].offsetLeft + foto[migliore].offsetWidth / 2 - centro)) migliore = i;
+      });
+      return migliore;
+    };
+    const vai = (i: number) => {
+      const f = foto[(i + foto.length) % foto.length];
+      binario.scrollTo({ left: f.offsetLeft - (binario.clientWidth - f.offsetWidth) / 2 });
+    };
+    c.querySelector('.carosello__freccia--prima')!.addEventListener('click', () => vai(corrente() - 1));
+    c.querySelector('.carosello__freccia--dopo')!.addEventListener('click', () => vai(corrente() + 1));
+
+    // Scorre da solo ogni 5 secondi, tranne quando ci si passa sopra o si
+    // preferisce ridurre le animazioni.
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      let fermo = false;
+      c.addEventListener('mouseenter', () => (fermo = true));
+      c.addEventListener('mouseleave', () => (fermo = false));
+      c.addEventListener('focusin', () => (fermo = true));
+      c.addEventListener('touchstart', () => (fermo = true), { passive: true });
+      setInterval(() => {
+        if (!fermo && !document.hidden) vai(corrente() + 1);
+      }, 5000);
+    }
+  }
+</script>

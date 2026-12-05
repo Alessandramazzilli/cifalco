@@ -1,0 +1,10 @@
+---
+import PaginaNovita from '../../../viste/PaginaNovita.astro';
+import { NOVITA } from '../../../lib/novita';
+import { LINGUE_TRADOTTE } from '../../../lib/i18n';
+
+export const getStaticPaths = () =>
+  LINGUE_TRADOTTE.flatMap((lingua) => NOVITA.map((n) => ({ params: { lingua, indirizzo: n.indirizzo } })));
+---
+
+<PaginaNovita indirizzo={Astro.params.indirizzo} />

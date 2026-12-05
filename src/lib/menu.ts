@@ -59,28 +59,11 @@ export const SEZIONI: Sezione[] = [
     foto: 'vetta-rocca-bruna.jpg',
     voci: [
       { lettera: 'a', titolo: 'Premessa sull’itinerario proposto', href: '/fare-il-cammino/premessa' },
-      { lettera: 'b', titolo: 'Come arrivare al punto di partenza', href: '/fare-il-cammino/come-arrivare' },
-      { lettera: 'c', titolo: 'Rientrare', href: '/fare-il-cammino/rientrare' },
-      { lettera: 'd', titolo: 'Vie di fuga', href: '/fare-il-cammino/vie-di-fuga' },
-      {
-        lettera: 'e',
-        titolo: 'Organizzare il viaggio: tappe, deviazioni e mappe',
-        href: '/fare-il-cammino/organizzare-il-viaggio',
-        paragrafi: [
-          { numero: 'i', titolo: 'Quanto dura la Via del Cifalco?', href: '/fare-il-cammino/organizzare-il-viaggio#quanto-dura' },
-          { numero: 'ii', titolo: 'Descrizione dettagliata dell’itinerario', href: '/fare-il-cammino/organizzare-il-viaggio#descrizione-dettagliata' },
-          { numero: 'iii', titolo: 'Mappa e traccia GPX', href: '/fare-il-cammino/organizzare-il-viaggio#mappa-gpx' },
-        ],
-      },
-      {
-        lettera: 'f',
-        titolo: 'I punti di appoggio',
-        href: '/fare-il-cammino/punti-di-appoggio', foto: 'rifugio-terrazza-mare.jpg',
-        paragrafi: [
-          { numero: 'i', titolo: 'Alberghi e altre strutture attrezzate per pernottamenti', href: '/fare-il-cammino/punti-di-appoggio#alberghi' },
-          { numero: 'ii', titolo: 'Rifugi non attrezzati', href: '/fare-il-cammino/punti-di-appoggio#rifugi' },
-        ],
-      },
+      { lettera: 'b', titolo: 'Arrivare al punto di partenza. Rientrare. Vie di fuga', href: '/fare-il-cammino/arrivare-rientrare-vie-di-fuga' },
+      { lettera: 'c', titolo: 'Quanto dura la Via del Cifalco?', href: '/fare-il-cammino/quanto-dura' },
+      { lettera: 'd', titolo: 'Descrizione dettagliata dell’itinerario', href: '/fare-il-cammino/descrizione-dettagliata' },
+      { lettera: 'e', titolo: 'Mappa e traccia GPX', href: '/fare-il-cammino/mappa-gpx' },
+      { lettera: 'f', titolo: 'I punti di appoggio', href: '/fare-il-cammino/punti-di-appoggio', foto: 'rifugio-terrazza-mare.jpg' },
       { lettera: 'g', titolo: 'Avvertenze', href: '/fare-il-cammino/avvertenze', foto: 'sentiero-faggeta.jpg' },
     ],
   },
@@ -99,20 +82,11 @@ export const SEZIONI: Sezione[] = [
         lettera: 'd',
         titolo: 'Natura e paesaggio, dai monti al mare',
         href: '/approfondimenti/natura-e-paesaggio', foto: 'vista-tigullio-crinale.jpg',
-        paragrafi: [
-          { numero: 'i', titolo: 'L’Appennino “continentale”', href: '/approfondimenti/natura-e-paesaggio#appennino-continentale' },
-          { numero: 'ii', titolo: 'L’Appennino “marittimo”', href: '/approfondimenti/natura-e-paesaggio#appennino-marittimo' },
-        ],
       },
       {
         lettera: 'e',
         titolo: 'Le tappe della Via del Cifalco tra storia, natura e cultura',
         href: '/approfondimenti/tappe', foto: 'portofino-baia.jpg',
-        paragrafi: [
-          { numero: 'i', titolo: 'L’Appennino “continentale”', href: '/approfondimenti/tappe#appennino-continentale' },
-          { numero: 'ii', titolo: 'L’Appennino “marittimo”', href: '/approfondimenti/tappe#appennino-marittimo' },
-          { numero: 'iii', titolo: 'Il Parco del M. di Portofino: l’arrivo a Portofino Mare e la fine della Via del Cifalco', href: '/approfondimenti/tappe#parco-portofino' },
-        ],
       },
       { lettera: 'f', titolo: 'Riferimenti bibliografici', href: '/approfondimenti/bibliografia' },
     ],
@@ -179,7 +153,7 @@ const TITOLI: Record<string, { en: string; fr: string }> = {
   'Fare il cammino: informazioni pratiche': { en: 'Walking the trail: practical information', fr: 'Faire le chemin : informations pratiques' },
   'Fare il cammino': { en: 'Walking the trail', fr: 'Faire le chemin' },
   'Premessa sull’itinerario proposto': { en: 'About the proposed route', fr: 'Préambule sur l’itinéraire proposé' },
-  'Come arrivare al punto di partenza': { en: 'Getting to the starting point', fr: 'Comment rejoindre le point de départ' },
+  'Arrivare al punto di partenza. Rientrare. Vie di fuga': { en: 'Getting to the starting point. Getting back. Escape routes', fr: 'Rejoindre le point de départ. Le retour. Échappatoires' },
   Rientrare: { en: 'Getting back', fr: 'Le retour' },
   'Vie di fuga': { en: 'Escape routes', fr: 'Échappatoires' },
   'Organizzare il viaggio: tappe, deviazioni e mappe': { en: 'Planning the journey: stages, detours and maps', fr: 'Organiser le voyage : étapes, détours et cartes' },
@@ -254,7 +228,7 @@ export function pagineContributi(): { contributo: string; nome: string }[] {
 export function pagineVoci(): { sezione: string; voce: string; nome: string }[] {
   return SEZIONI.filter((s) => ['/chi-siamo', '/fare-il-cammino', '/approfondimenti', '/intorno'].includes(s.href))
     .flatMap((s) => s.voci)
-    .filter((v) => !v.href.endsWith('/organizzare-il-viaggio'))
+    .filter((v) => !v.href.endsWith('/mappa-gpx'))
     .map((v) => {
       const [, sezione, voce] = v.href.split('/');
       return { sezione, voce, nome: `${sezione}/${voce}` };

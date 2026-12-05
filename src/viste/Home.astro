@@ -5,9 +5,12 @@
  */
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
+import MappeHome from '../components/MappeHome.astro';
+import Carosello from '../components/Carosello.astro';
+import { NOVITA } from '../lib/novita';
 import { sezioni } from '../lib/menu';
 import { testo, anteprima, nomeTesto } from '../lib/testi';
-import { fmt, linguaDa, t } from '../lib/i18n';
+import { LOCALE, fmt, linguaDa, localizza, t } from '../lib/i18n';
 import { EMAIL } from '../lib/menu';
 
 const lingua = linguaDa(Astro.url.pathname);
@@ -23,6 +26,14 @@ const ingressi = sezioni(lingua)
     const primo = nomeTesto(s.voci[0].href);
     return { ...s, anteprima: anteprima(testo(primo, lingua), 200) };
   });
+// Le novità, una scheda ciascuna con la data.
+const novita = NOVITA.map((n) => ({
+  ...n,
+  href: localizza(`/novita/${n.indirizzo}`, lingua),
+  titolo: n.titolo[lingua],
+  dataLeggibile: new Date(n.data).toLocaleDateString(LOCALE[lingua], { day: 'numeric', month: 'long', year: 'numeric' }),
+  anteprima: anteprima(testo(`novita/${n.indirizzo}`, lingua), 200),
+}));
 // La scheda «Contatti» (sezione senza voci).
 const contatti = sezioni(lingua).find((s) => s.href.endsWith('/contatti'))!;
 const anteprimaContatti = fmt(T.contattiTesto, { link: '' }).replace(/<[^>]+>/g, '').replace(/:\s*$/, '.');
@@ -43,23 +54,47 @@ const anteprimaContatti = fmt(T.contattiTesto, { link: '' }).replace(/<[^>]+>/g,
     </div>
   </section>
 
+  <section class="sezione">
+    <div class="contenitore">
+      <h2>{T.mappeTitolo}</h2>
+      <MappeHome />
+    </div>
+  </section>
+
   <section class="sezione sezione--acqua">
     <div class="contenitore duo duo--foto-prima">
       <div class="testo-sito home__elenco">
         <h2>{T.inBreve}</h2>
         <Fragment set:html={testo('home/in-breve', lingua)} />
       </div>
-      <Foto classe="duo__foto" src="/immagini/costa-tigullio.jpg" alt={T.altFoto['costa-tigullio.jpg']} />
+      <Foto classe="duo__foto" src="/immagini/sentiero-faggeta.jpg" alt={T.altFoto['sentiero-faggeta.jpg']} />
     </div>
   </section>
 
-  <section class="sezione">
-    <div class="contenitore duo">
-      <div class="testo-sito home__elenco home__novita">
-        <h2>{T.novita}</h2>
-        <Fragment set:html={testo('home/novita', lingua)} />
-      </div>
-      <Foto classe="duo__foto" src="/immagini/home-banner-valle-del-cifalco.jpg" alt={T.altFoto['home-banner-valle-del-cifalco.jpg']} />
+  <section class="sezione sezione--carosello">
+    <div class="contenitore">
+      <Carosello />
+    </div>
+  </section>
+
+  <section class="sezione" id="novita">
+    <div class="contenitore">
+      <h2>{T.novita}</h2>
+      <ol class="elenco-voci elenco-voci--sezioni">
+        {
+          novita.map((n) => (
+            <li>
+              <a class="voce-card voce-card--colore voce-card--pietra" href={n.href}>
+                <span class="voce-card__corpo">
+                  <span class="voce-card__autore"><time datetime={n.data}>{n.dataLeggibile}</time></span>
+                  <span class="voce-card__titolo">{n.titolo}</span>
+                  <span class="voce-card__anteprima">{n.anteprima}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 

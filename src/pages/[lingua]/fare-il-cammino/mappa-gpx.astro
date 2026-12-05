@@ -1,0 +1,8 @@
+---
+import MappaPagina from '../../../viste/MappaPagina.astro';
+import { LINGUE_TRADOTTE } from '../../../lib/i18n';
+
+export const getStaticPaths = () => LINGUE_TRADOTTE.map((lingua) => ({ params: { lingua } }));
+---
+
+<MappaPagina />
