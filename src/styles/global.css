@@ -540,6 +540,9 @@ mark.segnaposto {
   max-width: 32rem;
 }
 .figura--larga { max-width: 46rem; }
+.figure-affiancate { display: flex; gap: 1.5rem; justify-content: center; margin: 1.8rem auto; flex-wrap: wrap; }
+.figure-affiancate .figura { margin: 0; flex: 0 1 9rem; }
+.figure-affiancate .figura img { max-height: 11rem; width: auto; margin-inline: auto; box-shadow: none; border-radius: 0; }
 .figura img {
   display: block;
   width: 100%;
