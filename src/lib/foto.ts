@@ -11,7 +11,8 @@ import { type Lingua, t } from './i18n';
  * Dove va ogni foto (sempre in base al testo italiano):
  * - dopo: dopo il paragrafo che inizia con questo testo;
  * - contiene: dopo il primo paragrafo che contiene questo testo (HTML);
- * - sezione: dopo il primo paragrafo sotto il titolo con questo id.
+ * - sezione: dopo il primo paragrafo sotto il titolo con questo id;
+ * - fine: dopo l'ultimo paragrafo.
  * Con più foto (es. gli stemmi) le foto stanno affiancate, ognuna con la
  * sua didascalia. Le didascalie sono in src/lib/i18n.ts (altFoto).
  */
@@ -19,6 +20,7 @@ interface Posto {
   dopo?: string;
   contiene?: string;
   sezione?: string;
+  fine?: boolean; // in fondo al testo
   foto: string | string[];
   autore?: string; // es. 'G. Ferretti' → «Immagine di G. Ferretti»
 }
@@ -51,6 +53,7 @@ const FOTO_NEL_TESTO: Record<string, Posto[]> = {
     { contiene: '<strong>M. Dego</strong>', foto: 'cappella-monte-dego.jpg' },
     { contiene: '<strong>Montarlone</strong>', foto: 'croce-vetta-nuvole.jpg' },
     { contiene: '<strong>Fontanigorda</strong>', foto: 'fontanigorda-panorama.jpg' },
+    { contiene: '<strong>Costafinale</strong>', foto: 'costafinale-ruderi.jpg' },
     { dopo: 'Questa deviazione è un vero spettacolo', foto: 'ruscello-casanova.jpg' },
     { contiene: '<strong>M. Caucaso</strong>', foto: 'monte-caucaso-terrazza.jpg' },
     { dopo: 'Giunti a fondovalle, si entra nella piccola', foto: 'chiesa-gattorna.jpg' },
@@ -58,6 +61,7 @@ const FOTO_NEL_TESTO: Record<string, Posto[]> = {
     { contiene: 'Millenaria', foto: 'ruta-millenaria.jpg' },
     { dopo: 'Come spiegato nella sezione', foto: 'castello-paraggi.jpg' },
     { contiene: 'San Sebastiano', foto: 'san-sebastiano-vicolo.jpg' },
+    { fine: true, foto: 'portofino-scalinata.jpg' },
   ],
 };
 
@@ -66,6 +70,7 @@ const paragrafi = (h: string) => [...h.matchAll(/<p[\s>][\s\S]*?<\/p>/g)];
 /** Indice (tra i paragrafi del testo italiano) del paragrafo dopo cui va la foto. */
 function indice(italiano: string, posto: Posto): number {
   const ps = paragrafi(italiano);
+  if (posto.fine) return ps.length - 1;
   if (posto.dopo) return ps.findIndex((m) => m[0].replace(/<[^>]+>/g, '').startsWith(posto.dopo!));
   if (posto.contiene) return ps.findIndex((m) => m[0].includes(posto.contiene!));
   const titolo = italiano.search(new RegExp(`<h[23][^>]*id="${posto.sezione}"`));

@@ -54,6 +54,8 @@ export function fmt(s: string, valori: Record<string, string | number>): string 
 const it = {
   immagineDi: 'Immagine di',
   altFoto: {
+    "costafinale-ruderi.jpg": "I ruderi di Costafinale, con i segnavia",
+    "portofino-scalinata.jpg": "Una scalinata tra i fiori a Portofino",
     "tabula-traianea.jpg": "La Tabula Alimentaria Traianea, ritrovata a Veleia nel 1747",
     "alto-medioevo-crinale.jpg": "Boschi e crinali dell’Appennino, attraversati dai primi cammini medievali",
     "stemma-malaspina.png": "Malaspina (dello Spino secco)",
@@ -175,6 +177,8 @@ export type Dizionario = typeof it;
 const en: Dizionario = {
   immagineDi: 'Image by',
   altFoto: {
+    "costafinale-ruderi.jpg": "The ruins of Costafinale, with the waymarks",
+    "portofino-scalinata.jpg": "A flight of steps among the flowers in Portofino",
     "tabula-traianea.jpg": "The Tabula Alimentaria Traianea, found at Veleia in 1747",
     "alto-medioevo-crinale.jpg": "Woods and ridges of the Apennines, crossed by the first medieval routes",
     "stemma-malaspina.png": "Malaspina (of the Spino secco)",
@@ -293,6 +297,8 @@ const en: Dizionario = {
 const fr: Dizionario = {
   immagineDi: 'Image de',
   altFoto: {
+    "costafinale-ruderi.jpg": "Les ruines de Costafinale, avec le balisage",
+    "portofino-scalinata.jpg": "Un escalier fleuri à Portofino",
     "tabula-traianea.jpg": "La Tabula Alimentaria Traianea, découverte à Veleia en 1747",
     "alto-medioevo-crinale.jpg": "Bois et crêtes de l’Apennin, parcourus par les premiers chemins médiévaux",
     "stemma-malaspina.png": "Malaspina (du Spino secco)",
