@@ -81,9 +81,16 @@ Convenzioni usate nei testi:
 ai `paragrafi` della voce «Scritti d'autore» in `src/lib/menu.ts` (titolo,
 autore, indirizzo) e le traduzioni in `src/testi/en/` e `src/testi/fr/`.
 
-**Foto:** ogni foto compare una sola volta nel sito. Le foto d'apertura delle
+**Novità della Home:** una riga in `src/lib/novita.ts` (indirizzo, data,
+titolo nelle tre lingue) e il testo in `src/testi/novita/` (e `en/`, `fr/`).
+Ogni novità ha una scheda in Home e una pagina propria.
+
+**Carosello di foto in Home:** l'elenco delle foto (dai monti al mare) è in
+`src/components/Carosello.astro`.
+
+**Foto:** Le foto d'apertura delle
 pagine sono nel campo `foto` di `src/lib/menu.ts`; quelle dentro i testi
-lunghi sono in `src/viste/Voce.astro` (elenco `FOTO_NEL_TESTO`).
+lunghi sono in `src/lib/foto.ts` (elenco `FOTO_NEL_TESTO`).
 
 I testi sono stati generati una volta dai Word con
 `python3 scripts/docx/converti.py`. **Non rilanciarlo** dopo aver corretto i
