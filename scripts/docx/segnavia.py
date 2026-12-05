@@ -68,6 +68,17 @@ def _fie(forme):
     )
 
 
+def _tre_pallini(colore):
+    """Tre pallini a triangolo: uno in alto e due in basso."""
+    return (
+        '<svg viewBox="0 0 24 22" width="30" height="27.5" aria-hidden="true" focusable="false">'
+        '<rect x="0.5" y="0.5" width="23" height="21" rx="2.5" fill="#fff" stroke="#9a978d" stroke-width="1"/>'
+        f'<circle cx="12" cy="6.6" r="3.7" fill="{colore}"/>'
+        f'<circle cx="7.3" cy="15" r="3.7" fill="{colore}"/>'
+        f'<circle cx="16.7" cy="15" r="3.7" fill="{colore}"/></svg>'
+    )
+
+
 def _cai(numero):
     return (
         '<svg viewBox="0 0 38 22" width="47.5" height="27.5" aria-hidden="true" focusable="false">'
@@ -85,14 +96,14 @@ def _g(colore, forma, pieno=True):
 
 # Dicitura (senza virgolette, minuscolo) -> forme
 CATALOGO = {
-    'tre pallini gialli': [_g(GIALLO, _cerchio)] * 3,
-    'tre pallini gialli pieni': [_g(GIALLO, _cerchio)] * 3,
+    'tre pallini gialli': _tre_pallini(GIALLO),
+    'tre pallini gialli pieni': _tre_pallini(GIALLO),
     'pallino giallo pieno': [_g(GIALLO, _cerchio)],
     'pallino giallo vuoto': [_g(GIALLO, _cerchio, False)],
     'doppio triangolo giallo': [_g(GIALLO, _triangolo)] * 2,
     'quadrato giallo pieno': [_g(GIALLO, _quadrato)],
     'rombo giallo pieno': [_g(GIALLO, _rombo)],
-    'tre pallini rossi pieni': [_g(ROSSO, _cerchio)] * 3,
+    'tre pallini rossi pieni': _tre_pallini(ROSSO),
     'triangolo rosso pieno': [_g(ROSSO, _triangolo)],
     'triangolo rosso vuoto': [_g(ROSSO, _triangolo, False)],
     'rombo rosso vuoto': [_g(ROSSO, _rombo, False)],
@@ -121,7 +132,8 @@ def sostituisci(html):
         chiave = dicitura.lower()
         if chiave not in CATALOGO:
             return m.group(0)
-        return icona(dicitura, _fie(CATALOGO[chiave]))
+        forme = CATALOGO[chiave]
+        return icona(dicitura, forme if isinstance(forme, str) else _fie(forme))
 
     html = re.sub(r'“([^”]{3,40})”', fie, html)
 

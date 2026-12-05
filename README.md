@@ -119,11 +119,11 @@ python3 scripts/gpx/prepara.py
 
 prepara i file scaricabili in `public/gpx/`: uno con tutto (percorso
 principale, deviazioni e luoghi), uno con il solo percorso principale e uno
-ZIP con un file per ogni traccia (per le app, come Komoot o Wikiloc, che
+ZIP con un file per ogni traccia (per le app, come Wikiloc, che
 importano solo la prima traccia di un file). Scrive anche le coordinate dei
 luoghi in `src/content/punti/`.
 
-Sulla pagina «Organizzare il viaggio» la mappa mostra percorso principale e
+Sulla pagina «Mappa e traccia GPX» la mappa mostra percorso principale e
 deviazioni; il profilo altimetrico è interattivo (passando sul profilo, un
 segnaposto si muove sulla mappa).
 

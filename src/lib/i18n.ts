@@ -127,7 +127,7 @@ const it = {
     profilo: 'Profilo altimetrico del percorso principale (quote da {min} a {max} m)',
     scaricaPrincipale: 'Solo il percorso principale (GPX)',
     altrove:
-      'Il file GPX completo contiene il percorso principale, tutte le deviazioni e i luoghi della Via: si apre con le app che leggono più tracce in un file (ad esempio OsmAnd, Locus Map, Gaia GPS). Alcune app (ad esempio Komoot o Wikiloc) importano solo la prima traccia di un file: in quel caso, usa lo ZIP con un file per ogni deviazione. Il percorso è anche su OpenStreetMap: <a href="{waymarked}" target="_blank" rel="noopener">Waymarked Trails</a>.',
+      'Il file GPX completo contiene il percorso principale, tutte le deviazioni e i luoghi della Via: si apre con le app che leggono più tracce in un file (ad esempio OsmAnd, Locus Map, Gaia GPS). Alcune app (ad esempio Wikiloc) importano solo la prima traccia di un file: in quel caso, usa lo ZIP con un file per ogni deviazione. Il percorso è anche su OpenStreetMap: <a href="{waymarked}" target="_blank" rel="noopener">Waymarked Trails</a>.',
     manca: 'La mappa sarà disponibile a breve.',
     regione: 'Mappa della traccia GPX dell’Antica Via del Cifalco',
     scarica: 'Scarica la traccia GPX completa',
@@ -213,7 +213,7 @@ const en: Dizionario = {
     profilo: 'Elevation profile of the main route (from {min} to {max} m)',
     scaricaPrincipale: 'Main route only (GPX)',
     altrove:
-      'The full GPX file contains the main route, all the detours and the places along the Via: it opens in apps that read several tracks in one file (for example OsmAnd, Locus Map, Gaia GPS). Some apps (for example Komoot or Wikiloc) only import the first track of a file: in that case, use the ZIP with one file per detour. The route is also on OpenStreetMap: <a href="{waymarked}" target="_blank" rel="noopener">Waymarked Trails</a>.',
+      'The full GPX file contains the main route, all the detours and the places along the Via: it opens in apps that read several tracks in one file (for example OsmAnd, Locus Map, Gaia GPS). Some apps (for example Wikiloc) only import the first track of a file: in that case, use the ZIP with one file per detour. The route is also on OpenStreetMap: <a href="{waymarked}" target="_blank" rel="noopener">Waymarked Trails</a>.',
     manca: 'The map will be available soon.',
     regione: 'Map of the GPX track of the Antica Via del Cifalco',
     scarica: 'Download the full GPX track',
@@ -297,7 +297,7 @@ const fr: Dizionario = {
     profilo: 'Profil altimétrique de l’itinéraire principal (de {min} à {max} m)',
     scaricaPrincipale: 'Itinéraire principal seul (GPX)',
     altrove:
-      'Le fichier GPX complet contient l’itinéraire principal, tous les détours et les lieux de la Via : il s’ouvre avec les applications qui lisent plusieurs traces dans un fichier (par exemple OsmAnd, Locus Map, Gaia GPS). Certaines applications (par exemple Komoot ou Wikiloc) n’importent que la première trace d’un fichier : dans ce cas, utilisez le ZIP avec un fichier par détour. L’itinéraire figure aussi sur OpenStreetMap : <a href="{waymarked}" target="_blank" rel="noopener">Waymarked Trails</a>.',
+      'Le fichier GPX complet contient l’itinéraire principal, tous les détours et les lieux de la Via : il s’ouvre avec les applications qui lisent plusieurs traces dans un fichier (par exemple OsmAnd, Locus Map, Gaia GPS). Certaines applications (par exemple Wikiloc) n’importent que la première trace d’un fichier : dans ce cas, utilisez le ZIP avec un fichier par détour. L’itinéraire figure aussi sur OpenStreetMap : <a href="{waymarked}" target="_blank" rel="noopener">Waymarked Trails</a>.',
     manca: 'La carte sera bientôt disponible.',
     regione: 'Carte de la trace GPX de l’Antica Via del Cifalco',
     scarica: 'Télécharger la trace GPX complète',
