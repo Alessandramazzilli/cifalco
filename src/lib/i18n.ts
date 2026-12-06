@@ -54,6 +54,8 @@ export function fmt(s: string, valori: Record<string, string | number>): string 
 const it = {
   immagineDi: 'Immagine di',
   altFoto: {
+    "vista-tigullio-orsena.jpg": "Il Golfo del Tigullio visto dal M. Orsena",
+    "ulivi-mare-portofino.jpg": "Ulivi e prati fioriti sul mare nel Parco di Portofino",
     "cerignale-vicolo.jpg": "Un vicolo lastricato di Cerignale",
     "canfernasca-ponte.jpg": "Il ponte ad arco in pietra presso Canfernasca",
     "prato-campanile.jpg": "Un campanile di paese oltre il prato",
@@ -182,6 +184,8 @@ export type Dizionario = typeof it;
 const en: Dizionario = {
   immagineDi: 'Image by',
   altFoto: {
+    "vista-tigullio-orsena.jpg": "The Gulf of Tigullio seen from Mount Orsena",
+    "ulivi-mare-portofino.jpg": "Olive trees and flowering meadows above the sea in the Portofino Park",
     "cerignale-vicolo.jpg": "A cobbled alley in Cerignale",
     "canfernasca-ponte.jpg": "The stone arch bridge near Canfernasca",
     "prato-campanile.jpg": "A village bell tower beyond the meadow",
@@ -307,6 +311,8 @@ const en: Dizionario = {
 const fr: Dizionario = {
   immagineDi: 'Image de',
   altFoto: {
+    "vista-tigullio-orsena.jpg": "Le golfe du Tigullio vu du mont Orsena",
+    "ulivi-mare-portofino.jpg": "Oliviers et prés fleuris au-dessus de la mer dans le parc de Portofino",
     "cerignale-vicolo.jpg": "Une ruelle pavée de Cerignale",
     "canfernasca-ponte.jpg": "Le pont en arc de pierre près de Canfernasca",
     "prato-campanile.jpg": "Un clocher de village au-delà du pré",

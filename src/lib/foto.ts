@@ -48,6 +48,7 @@ const FOTO_NEL_TESTO: Record<string, Posto[]> = {
     { dopo: 'Attorno alle zone umide', foto: 'girini.jpg' },
     { dopo: 'In maggio, quando la parete sud', foto: 'ginestre-monte-caucaso.jpg' },
     { sezione: 'la-val-fontanabuona', foto: 'ponte-muschio.jpg' },
+    { sezione: 'il-parco-del-m-di-portofino', foto: 'ulivi-mare-portofino.jpg' },
   ],
   'approfondimenti/tappe': [
     { contiene: '<strong>Oneto</strong>', foto: 'oneto-casa-pietra.jpg' },
@@ -62,6 +63,7 @@ const FOTO_NEL_TESTO: Record<string, Posto[]> = {
     { contiene: '<strong>M. Caucaso</strong>', foto: 'monte-caucaso-terrazza.jpg' },
     { dopo: 'Giunti a fondovalle, si entra nella piccola', foto: 'chiesa-gattorna.jpg' },
     { contiene: 'Madonna di Caravaggio</strong>', foto: 'santuario-caravaggio.jpg' },
+    { dopo: 'Eppure, merita certamente una visita', foto: 'vista-tigullio-orsena.jpg' },
     { contiene: 'Millenaria', foto: 'ruta-millenaria.jpg' },
     { dopo: 'Come spiegato nella sezione', foto: 'castello-paraggi.jpg' },
     { contiene: 'San Sebastiano', foto: 'san-sebastiano-vicolo.jpg' },
