@@ -97,7 +97,7 @@ export const SEZIONI: Sezione[] = [
     breve: 'Intorno alla Via del Cifalco (e oltre)',
     href: '/intorno',
     colore: 'pietra',
-    foto: '',
+    foto: 'monte-gifarco-roccia.jpg',
     // 5a «Scritti d'autore» e 5b «Dicono di noi» verranno aperte con i
     // primi contributi: per ora non compaiono.
     voci: [
