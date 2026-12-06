@@ -39,8 +39,10 @@ const FOTO_NEL_TESTO: Record<string, Posto[]> = {
     { sezione: 'a-dorso-di-mulo', foto: 'muli.png', autore: 'G. Ferretti' },
     { sezione: 'la-civilta-rurale-sulle-vie-del-sale-e-i-loro-abitanti', foto: 'finestra-casa-pietra.jpg' },
     { sezione: 'i-centri-abitati', foto: 'vicolo-borgo.jpg' },
+    { sezione: 'comuni-comunalie-e-comunelli', foto: 'faggio-passu-sbirri.jpg' },
   ],
   'approfondimenti/natura-e-paesaggio': [
+    { sezione: 'sale-e-saline', foto: 'prato-campanile.jpg' },
     { sezione: 'il-regno-della-faggeta', foto: 'faggeta-tronchi.jpg' },
     { sezione: 'rocce-e-ambienti-rocciosi', foto: 'rocce-tre-pallini.jpg' },
     { dopo: 'Attorno alle zone umide', foto: 'girini.jpg' },
@@ -49,6 +51,8 @@ const FOTO_NEL_TESTO: Record<string, Posto[]> = {
   ],
   'approfondimenti/tappe': [
     { contiene: '<strong>Oneto</strong>', foto: 'oneto-casa-pietra.jpg' },
+    { contiene: '<strong>Cerignale</strong>', foto: 'cerignale-vicolo.jpg' },
+    { contiene: '<strong>Canfernasca</strong>', foto: 'canfernasca-ponte.jpg' },
     { contiene: '<strong>Orezzoli</strong>', foto: 'orezzoli-valle.jpg' },
     { contiene: '<strong>M. Dego</strong>', foto: 'cappella-monte-dego.jpg' },
     { contiene: '<strong>Montarlone</strong>', foto: 'croce-vetta-nuvole.jpg' },
