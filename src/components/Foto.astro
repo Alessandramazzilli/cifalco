@@ -18,18 +18,20 @@ const { src, alt, didascalia, classe } = Astro.props;
   {didascalia && <figcaption>{didascalia}</figcaption>}
 </figure>
 
-<style>
-  .foto {
+<style is:global>
+  /* Specificità minima: le regole di pagina (es. .apertura .duo__foto img)
+     devono poter cambiare la misura senza deformare la foto. */
+  :where(.foto) {
     margin: 0;
   }
-  .foto img {
+  :where(.foto) img {
     display: block;
     width: 100%;
     height: auto; /* proporzioni naturali: l'immagine non viene mai tagliata */
     border-radius: var(--raggio-grande);
     box-shadow: var(--ombra);
   }
-  .foto figcaption {
+  :where(.foto) figcaption {
     font-size: 0.85rem;
     color: var(--inchiostro-tenue);
     padding: 0.5rem 0.2rem 0;
