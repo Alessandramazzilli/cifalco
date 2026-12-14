@@ -14,7 +14,7 @@ const verifica = (nome, condizione) => {
 for (const lingua of ['', 'en/', 'fr/']) {
   const html = await readFile(path.join(dist, lingua, 'fare-il-cammino/mappa-gpx/index.html'), 'utf8');
   const l = lingua || 'it/';
-  verifica(`${l} mappa presente`, html.includes('class="mappa-gpx"') && html.includes('data-profilo'));
+  verifica(`${l} mappa presente`, html.includes('class="mappa-gpx"') && html.includes('komoot.com/tour/3401734861/embed'));
   verifica(`${l} nessun walking tracker`, !html.includes('planner') && !/walking tracker/i.test(html));
   for (const file of [
     '/gpx/antica-via-del-cifalco.gpx',
