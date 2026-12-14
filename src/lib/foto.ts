@@ -83,6 +83,12 @@ function indice(italiano: string, posto: Posto): number {
   return titolo < 0 ? -1 : ps.findIndex((m) => m.index! > titolo);
 }
 
+/**
+ * Foto con la didascalia sotto. Le foto di Luchino non hanno didascalia;
+ * la mostrano solo queste e quelle con un autore (`autore`).
+ */
+const CON_DIDASCALIA = new Set(['tabula-traianea.jpg', 'stemma-malaspina.png', 'stemma-fieschi.png', 'stemma-doria.png']);
+
 /** Il testo di una pagina con le sue foto già inserite. */
 export function testoConFoto(nome: string, lingua: Lingua): string {
   let html = testo(nome, lingua);
@@ -99,11 +105,13 @@ export function testoConFoto(nome: string, lingua: Lingua): string {
     const fine = bersaglio.index! + bersaglio[0].length;
     const credito = posto.autore ? `<br><span class="figura__credito">${T.immagineDi} ${posto.autore}</span>` : '';
     const img = (f: string) => `<img src="/immagini/${f}" alt="${T.altFoto[f] ?? ''}" loading="lazy" decoding="async">`;
+    const didascalia = (f: string) =>
+      posto.autore || CON_DIDASCALIA.has(f) ? `<figcaption>${T.altFoto[f] ?? ''}${credito}</figcaption>` : '';
     const figura = Array.isArray(posto.foto)
       ? `<div class="figure-affiancate">${posto.foto
-          .map((f) => `<figure class="figura">${img(f)}<figcaption>${T.altFoto[f] ?? ''}</figcaption></figure>`)
+          .map((f) => `<figure class="figura">${img(f)}${didascalia(f)}</figure>`)
           .join('')}</div>`
-      : `<figure class="figura figura--larga">${img(posto.foto)}<figcaption>${T.altFoto[posto.foto] ?? ''}${credito}</figcaption></figure>`;
+      : `<figure class="figura figura--larga">${img(posto.foto)}${didascalia(posto.foto)}</figure>`;
     html = html.slice(0, fine) + figura + html.slice(fine);
   }
   return html;

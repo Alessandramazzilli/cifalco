@@ -1,0 +1,38 @@
+---
+/**
+ * Mappa e profilo altimetrico del percorso «verificato» su Komoot.
+ * Il tracciato si aggiorna da Komoot: qui non c'è nulla da mantenere.
+ */
+import { linguaDa, t } from '../lib/i18n';
+
+interface Props {
+  altezza?: number;
+}
+const { altezza = 840 } = Astro.props;
+const lingua = linguaDa(Astro.url.pathname);
+const src =
+  'https://www.komoot.com/tour/3401734861/embed?share_token=aCbHP4n209Y1UEu5aeQrtbBka0FX8Tp2rvsiNMZP3lACX6KcuV' +
+  `&hl=${lingua}&layout=altimetry&profile=1&line=4f6814`;
+---
+
+<iframe
+  class="komoot"
+  src={src}
+  title={t(lingua).mappa.regione}
+  width="100%"
+  height={altezza}
+  loading="lazy"
+  allow="fullscreen"
+  allowfullscreen
+></iframe>
+
+<style>
+  .komoot {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: var(--raggio-grande);
+    box-shadow: var(--ombra);
+    background: var(--superficie);
+  }
+</style>

@@ -1004,3 +1004,23 @@ mark.segnaposto {
   .stampa__titolo-capitolo { border-top: none; margin-top: 0; }
   .stampa .stampa__testata img { width: 2.3cm; max-height: none; margin: 0; }
 }
+
+/* ===========================================================================
+   Revisione di Luchino (dicembre 2026)
+   ======================================================================== */
+
+/* Elenchi puntati: stesso spazio tra tutte le voci, che contengano
+   paragrafi o no (prima le voci con paragrafi risultavano più distanziate). */
+.testo-sito :is(ul, ol):not([class]) > li { margin-bottom: 1em; }
+.testo-sito :is(ul, ol):not([class]) > li > p:last-child { margin-bottom: 0; }
+.home__elenco li { margin-bottom: 1em; }
+
+/* Una foto non affianca mai un riquadro (aneddoto): ci va sotto. */
+.testo-sito .figura,
+.testo-sito .figure-affiancate { clear: both; }
+
+/* «A dorso di mulo»: la foto dei muli a metà della misura. */
+.figura img[src*="muli"] { max-width: 23rem; margin-inline: auto; }
+
+/* Contatti: la foto è verticale, più alta delle altre foto d'apertura. */
+.apertura .contatti__foto img { max-height: 34rem; }
